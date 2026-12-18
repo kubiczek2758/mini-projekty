@@ -21,6 +21,16 @@ window.PROJECTS = [
     },
     link: './snowball-fight/index.html',
     color: 'sky',
-    date: '2026-12-16'
+    date: '2026-12-12'
+  },
+  {
+    name: { pl: 'Papierowy samolocik', en: 'Paper Plane' },
+    description: {
+      pl: 'Wystrzel papierowego samolocika z procy, szybuj na prądach powietrza, zbieraj gwiazdki i pobij rekord dystansu!',
+      en: 'Launch a paper plane from a slingshot, ride air currents, collect stars and beat your distance record!'
+    },
+    link: './paper-plane/index.html',
+    color: 'teal',
+    date: '2026-12-04'
   }
 ];
