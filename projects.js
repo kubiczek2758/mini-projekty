@@ -21,6 +21,6 @@ window.PROJECTS = [
     },
     link: './snowball-fight/index.html',
     color: 'sky',
-    date: '2026-12-18'
+    date: '2026-12-16'
   }
 ];
