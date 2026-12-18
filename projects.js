@@ -22,7 +22,7 @@ window.PROJECTS = [
     },
     link: './paper-plane/index.html',
     color: 'teal',
-    date: '2026-12-04'
+    date: '2026-12-06'
   },
   {
     name: { pl: 'Bitwa na śnieżki', en: 'Snowball Fight' },
@@ -32,7 +32,7 @@ window.PROJECTS = [
     },
     link: './snowball-fight/index.html',
     color: 'sky',
-    date: '2026-12-12',
+    date: '2026-12-18',
     festive: true
   }
 ];
