@@ -214,6 +214,7 @@ body {
 }
 
 .card {
+  position: relative;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -230,6 +231,57 @@ body {
   transform: translateY(-3px);
   box-shadow: var(--shadow-hover);
   border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+}
+
+.card-festive {
+  border: 3px solid transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    repeating-linear-gradient(45deg, #dc2626 0 10px, #ffffff 10px 20px) border-box;
+  padding-top: 26px;
+}
+
+.card-festive:hover {
+  border-color: transparent;
+  box-shadow: 0 10px 26px -6px rgba(220, 38, 38, 0.24), var(--shadow-hover);
+}
+
+.festive-deco {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.festive-lights {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: 100%;
+  height: 22px;
+}
+
+.festive-bulb {
+  animation: bulbTwinkle 1.7s ease-in-out infinite;
+}
+
+.festive-holly {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 56px;
+  height: 56px;
+  filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.14));
+}
+
+@keyframes bulbTwinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-bulb { animation: none; }
 }
 
 .card-top {

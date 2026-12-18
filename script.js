@@ -170,6 +170,51 @@ function formatDate(dateString) {
   }).format(date);
 }
 
+function createFestiveDecoration() {
+  const deco = document.createElement('div');
+  deco.className = 'festive-deco';
+  deco.setAttribute('aria-hidden', 'true');
+
+  const colors = ['#ef4444', '#fbbf24', '#10b981', '#38bdf8', '#f472b6'];
+  const count = 8;
+  const sag = 15;
+  let bulbs = '';
+
+  for (let i = 0; i <= count; i++) {
+    const t = i / count;
+    const x = 8 + t * 324;
+    const u = t <= 0.5 ? t * 2 : (t - 0.5) * 2;
+    const mt = 1 - u;
+    const y = mt * mt * 3 + 2 * mt * u * (sag * 2 - 3) + u * u * 3;
+    const c = colors[i % colors.length];
+    bulbs += `<g class="festive-bulb" style="animation-delay:${(i % 5) * 0.22}s;animation-duration:${1.5 + (i % 3) * 0.25}s">` +
+      `<rect x="${(x - 1.5).toFixed(1)}" y="${(y - 1).toFixed(1)}" width="3" height="3.5" rx="0.8" fill="#334155"/>` +
+      `<circle cx="${x.toFixed(1)}" cy="${(y + 8).toFixed(1)}" r="6.5" fill="${c}" opacity="0.25"/>` +
+      `<path d="M ${x.toFixed(1)} ${(y + 2.5).toFixed(1)} C ${(x - 3.6).toFixed(1)} ${(y + 4).toFixed(1)}, ${(x - 3.6).toFixed(1)} ${(y + 9.5).toFixed(1)}, ${x.toFixed(1)} ${(y + 11.5).toFixed(1)} C ${(x + 3.6).toFixed(1)} ${(y + 9.5).toFixed(1)}, ${(x + 3.6).toFixed(1)} ${(y + 4).toFixed(1)}, ${x.toFixed(1)} ${(y + 2.5).toFixed(1)} Z" fill="${c}"/>` +
+      `<circle cx="${(x - 1.1).toFixed(1)}" cy="${(y + 6).toFixed(1)}" r="1" fill="#ffffff" opacity="0.9"/>` +
+      `</g>`;
+  }
+
+  deco.innerHTML =
+    `<svg class="festive-lights" viewBox="0 0 340 22" preserveAspectRatio="xMidYMin meet">` +
+      `<path d="M 8 3 Q 85 ${sag * 2 - 3} 170 3 T 332 3" fill="none" stroke="#166534" stroke-width="1.4" vector-effect="non-scaling-stroke"/>` +
+      bulbs +
+    `</svg>` +
+    `<svg class="festive-holly" viewBox="0 0 64 64">` +
+      `<path d="M62 4 L22 24 M58 10 L30 38 M52 16 L38 48" stroke="#0f5132" stroke-width="3.5" stroke-linecap="round"/>` +
+      `<path d="M48 14 L52 24 M40 19 L44 30 M32 24 L36 35 M50 22 L40 24 M42 30 L32 32 M34 38 L24 40" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round"/>` +
+      `<path d="M52 8 Q42 8 34 14 M46 20 Q40 28 34 32" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.9"/>` +
+      `<path d="M46 30 Q56 36 50 46 Q40 46 38 38 Q32 48 22 42 Q24 30 36 28 Z" fill="#15803d" stroke="#0f5132" stroke-width="1.2"/>` +
+      `<circle cx="50" cy="48" r="4.5" fill="#dc2626"/>` +
+      `<circle cx="41" cy="52" r="4.2" fill="#ef4444"/>` +
+      `<circle cx="54" cy="40" r="4" fill="#b91c1c"/>` +
+      `<circle cx="48.5" cy="46.5" r="1.4" fill="#ffffff" opacity="0.85"/>` +
+      `<circle cx="39.5" cy="50.5" r="1.3" fill="#ffffff" opacity="0.85"/>` +
+    `</svg>`;
+
+  return deco;
+}
+
 function createCard(project) {
   const card = document.createElement('article');
   card.className = 'card';
@@ -217,6 +262,10 @@ function createCard(project) {
 
   footer.append(link, date);
   card.append(top, body, footer);
+  if (project.festive) {
+    card.classList.add('card-festive');
+    card.appendChild(createFestiveDecoration());
+  }
   return card;
 }
 
