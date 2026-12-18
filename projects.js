@@ -15,6 +15,17 @@
 
 window.PROJECTS = [
   {
+    name: { pl: 'Bitwa na śnieżki', en: 'Snowball Fight' },
+    description: {
+      pl: 'Rzucaj śnieżkami z pierwszej osoby w bałwanka, chłopca, dziewczynę lub Mikołaja. Zbieraj śnieg i nabijaj punkty!',
+      en: 'Throw snowballs in first person at a snowman, boy, girl or Santa. Gather snow and score hits!'
+    },
+    link: './snowball-fight/index.html',
+    color: 'sky',
+    date: '2026-12-18',
+    festive: true
+  },
+  {
     name: { pl: 'Papierowy samolocik', en: 'Paper Plane' },
     description: {
       pl: 'Wystrzel papierowego samolocika z procy, szybuj na prądach powietrza, zbieraj gwiazdki i pobij rekord dystansu!',
@@ -25,14 +36,13 @@ window.PROJECTS = [
     date: '2026-12-06'
   },
   {
-    name: { pl: 'Bitwa na śnieżki', en: 'Snowball Fight' },
+    name: { pl: 'Mini Drift', en: 'Mini Drift' },
     description: {
-      pl: 'Rzucaj śnieżkami z pierwszej osoby w bałwanka, chłopca, dziewczynę lub Mikołaja. Zbieraj śnieg i nabijaj punkty!',
-      en: 'Throw snowballs in first person at a snowman, boy, girl or Santa. Gather snow and score hits!'
+      pl: '10 torów z przeszkodami, driftem i duchem Twojego najlepszego okrążenia. Wybierz trasę i ścigaj się palcami lub klawiaturą!',
+      en: '10 tracks with obstacles, drifting and a ghost of your best lap. Pick a circuit and race with touch or keyboard!'
     },
-    link: './snowball-fight/index.html',
-    color: 'sky',
-    date: '2026-12-18',
-    festive: true
+    link: './mini-drift/index.html',
+    color: 'emerald',
+    date: '2026-11-28'
   }
 ];

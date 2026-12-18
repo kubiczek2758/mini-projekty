@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Mini Drift — Kubiczek2758</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <header class="hud-top">
+    <div class="hud-left">
+      <a href="../index.html" class="hud-btn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        <span id="backText">Back</span>
+      </a>
+      <button id="mapBtn" class="hud-btn" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 3-6 2v16l6-2 6 2 6-2V3l-6 2-6-2zM9 3v16M15 5v16"/></svg>
+        <span id="mapBtnText">Maps</span>
+      </button>
+    </div>
+
+    <div class="race-stats">
+      <div class="stat-pill">
+        <span class="stat-label" id="lapLabel">Lap</span>
+        <strong id="lapValue">1/3</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label" id="timeLabel">Time</span>
+        <strong id="timeValue">0:00.00</strong>
+      </div>
+      <div class="stat-pill best-pill">
+        <span class="stat-label" id="bestLabel">Best lap</span>
+        <strong id="bestValue">--:--.--</strong>
+      </div>
+    </div>
+
+    <button id="langBtn" class="hud-btn" type="button" aria-label="Change language">PL</button>
+  </header>
+
+  <div class="telemetry">
+    <div class="telemetry-item">
+      <span class="telemetry-label" id="speedLabel">Speed</span>
+      <strong id="speedValue">0 km/h</strong>
+    </div>
+    <div class="telemetry-item">
+      <span class="telemetry-label" id="deltaLabel">vs Ghost</span>
+      <strong id="deltaValue" class="delta-neutral">--</strong>
+    </div>
+  </div>
+
+  <div id="touchControls" class="touch-controls" aria-hidden="true">
+    <button id="touchLeft" class="pedal" type="button" tabindex="-1">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <button id="touchRight" class="pedal" type="button" tabindex="-1">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </div>
+
+  <div id="mapCard" class="overlay-card map-card">
+    <h1 id="mapTitle">Mini Drift</h1>
+    <p id="mapSubtitle">Choose a track</p>
+    <div id="mapGrid" class="map-grid"></div>
+    <button id="startBtn" class="primary-btn" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      <span id="startBtnText">Start race</span>
+    </button>
+  </div>
+
+  <div id="overCard" class="overlay-card" hidden>
+    <h1 id="overTitle">Race finished!</h1>
+    <p class="final-map" id="finalMapName"></p>
+    <p class="final-time" id="finalTime">0:00.00</p>
+    <div class="over-stats">
+      <div><span id="statBestLapLabel">Best lap</span><strong id="statBestLap">--:--.--</strong></div>
+      <div><span id="statTopSpeedLabel">Top speed</span><strong id="statTopSpeed">0 km/h</strong></div>
+    </div>
+    <p id="recordMsg" class="record-msg"></p>
+    <div class="over-actions">
+      <button id="retryBtn" class="primary-btn" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-15.5-6.2L3 8"/><path d="M3 3v5h5"/></svg>
+        <span id="retryText">Race again</span>
+      </button>
+      <button id="changeMapBtn" class="secondary-btn" type="button">
+        <span id="changeMapText">Change map</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
