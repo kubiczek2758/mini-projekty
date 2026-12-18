@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Mini Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="header container">
+    <div class="header-text">
+      <div class="logo-badge">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <div>
+        <h1 data-i18n="title">My Mini Projects</h1>
+        <p data-i18n="subtitle">A collection of my small projects and experiments.</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="settingsBtn" class="btn btn-secondary" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span data-i18n="settings">Settings</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchAria" placeholder="Search projects..." aria-label="Search projects">
+      </div>
+      <span id="projectCount" class="project-count"></span>
+    </div>
+
+    <section id="projectsGrid" class="projects-grid" aria-live="polite"></section>
+
+    <div id="emptyState" class="empty-state" hidden>
+      <div class="empty-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <h2 id="emptyTitle">No projects yet</h2>
+      <p id="emptyDesc">There are no projects here yet. Check back soon!</p>
+    </div>
+  </main>
+
+  <footer class="footer container">
+    <p data-i18n="credit">Made by Kubiczek2758</p>
+  </footer>
+
+  <dialog id="settingsModal" class="modal">
+    <div class="modal-header">
+      <h2 data-i18n="settings">Settings</h2>
+      <button id="closeSettingsBtn" class="btn btn-icon btn-sm" type="button" data-i18n-aria="close" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="settings-group">
+      <span class="settings-label" data-i18n="language">Language</span>
+      <div class="pill-group" role="group" aria-label="Language">
+        <button type="button" class="pill" data-lang="pl">Polski</button>
+        <button type="button" class="pill" data-lang="en">English</button>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <span class="settings-label" data-i18n="theme">Theme</span>
+      <div class="pill-group" role="group" data-i18n-aria="theme" aria-label="Theme">
+        <button type="button" class="pill" data-theme-mode="light" data-i18n="themeLight">Light</button>
+        <button type="button" class="pill" data-theme-mode="dark" data-i18n="themeDark">Dark</button>
+        <button type="button" class="pill" data-theme-mode="system" data-i18n="themeSystem">System</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="projects.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
