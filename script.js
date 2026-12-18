@@ -1,12 +1,34 @@
 const LANG_KEY = 'mini-projekty-lang';
 const THEME_KEY = 'mini-projekty-theme';
 
+// Add new entries at the top of this list / Dopisuj nowe wpisy na górze tej listy.
+const CHANGELOG = [
+  {
+    version: '1.0.0',
+    date: '2026-12-18',
+    tag: { pl: 'Pierwsza publikacja', en: 'Initial release' },
+    items: {
+      pl: [
+        'Opublikowano stronę na GitHub Pages z niebiesko-zielonym, responsywnym wyglądem.',
+        'Dodano karty projektów z wyszukiwarką, wyborem języka PL/EN oraz motywem jasnym, ciemnym i systemowym.',
+        'Premiera 3 mini-gier: Bitwa na śnieżki, Papierowy samolocik oraz Mini Drift (10 torów z przeszkodami i duchem najlepszego okrążenia).'
+      ],
+      en: [
+        'Published the site on GitHub Pages with a responsive blue-green design.',
+        'Added project cards with search, PL/EN language switcher and light, dark and system themes.',
+        'Launched 3 mini-games: Snowball Fight, Paper Plane and Mini Drift (10 tracks with obstacles and best-lap ghost).'
+      ]
+    }
+  }
+];
+
 const translations = {
   pl: {
     pageTitle: 'Moje Mini Projekty',
     title: 'Moje Mini Projekty',
     subtitle: 'Kolekcja moich małych projektów i eksperymentów.',
     settings: 'Ustawienia',
+    changelog: 'Dziennik zmian',
     close: 'Zamknij',
     searchPlaceholder: 'Szukaj projektu...',
     searchAria: 'Szukaj projektu',
@@ -31,6 +53,7 @@ const translations = {
     title: 'My Mini Projects',
     subtitle: 'A collection of my small projects and experiments.',
     settings: 'Settings',
+    changelog: 'Changelog',
     close: 'Close',
     searchPlaceholder: 'Search projects...',
     searchAria: 'Search projects',
@@ -65,6 +88,10 @@ const closeSettingsBtn = document.getElementById('closeSettingsBtn');
 const langButtons = document.querySelectorAll('[data-lang]');
 const themeButtons = document.querySelectorAll('[data-theme-mode]');
 const toast = document.getElementById('toast');
+const changelogBtn = document.getElementById('changelogBtn');
+const changelogModal = document.getElementById('changelogModal');
+const closeChangelogBtn = document.getElementById('closeChangelogBtn');
+const changelogList = document.getElementById('changelogList');
 
 const projects = Array.isArray(window.PROJECTS) ? window.PROJECTS : [];
 const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
@@ -115,6 +142,7 @@ function applyTranslations() {
 
   updateThemeButtons();
   renderProjects();
+  renderChangelog();
 }
 
 function setLanguage(lang) {
@@ -306,6 +334,60 @@ function openSettings() {
 function closeSettings() {
   settingsModal.close();
 }
+
+function renderChangelog() {
+  const entries = CHANGELOG.map(entry => {
+    const article = document.createElement('article');
+    article.className = 'changelog-entry';
+
+    const meta = document.createElement('div');
+    meta.className = 'changelog-meta';
+
+    const version = document.createElement('span');
+    version.className = 'changelog-version';
+    version.textContent = `v${entry.version}`;
+
+    const date = document.createElement('time');
+    date.className = 'changelog-date';
+    date.dateTime = entry.date;
+    date.textContent = formatDate(entry.date);
+
+    meta.append(version, date);
+
+    if (entry.tag) {
+      const tag = document.createElement('span');
+      tag.className = 'changelog-tag';
+      tag.textContent = pickText(entry.tag);
+      meta.appendChild(tag);
+    }
+
+    const list = document.createElement('ul');
+    list.className = 'changelog-items';
+    const items = Array.isArray(entry.items) ? entry.items : (entry.items?.[currentLang] || entry.items?.en || []);
+    items.forEach(text => {
+      const li = document.createElement('li');
+      li.textContent = text;
+      list.appendChild(li);
+    });
+
+    article.append(meta, list);
+    return article;
+  });
+
+  changelogList.replaceChildren(...entries);
+}
+
+changelogBtn.addEventListener('click', () => changelogModal.showModal());
+closeChangelogBtn.addEventListener('click', () => changelogModal.close());
+changelogModal.addEventListener('click', (event) => {
+  const rect = changelogModal.getBoundingClientRect();
+  const isOutside =
+    event.clientX < rect.left ||
+    event.clientX > rect.right ||
+    event.clientY < rect.top ||
+    event.clientY > rect.bottom;
+  if (isOutside) changelogModal.close();
+});
 
 settingsBtn.addEventListener('click', openSettings);
 closeSettingsBtn.addEventListener('click', closeSettings);
