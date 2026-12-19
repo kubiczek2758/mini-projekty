@@ -7,13 +7,27 @@
 //   description: { pl: 'Prosty kalkulator w JavaScript.', en: 'A simple calculator in JavaScript.' },
 //   link: './calculator/index.html',
 //   color: 'teal',
+//   icon: 'gamepad',
 //   date: '2026-12-18',
 //   festive: false
 // }
 //
+// Available icons / Dostępne ikony: 'blocks', 'snowman', 'plane', 'flag', 'gamepad'
+//
 // Available colors / Dostępne kolory: 'teal', 'sky', 'emerald', 'blue', 'cyan'
 
 window.PROJECTS = [
+  {
+    name: { pl: 'Wieża', en: 'Tower Stack' },
+    description: {
+      pl: 'Zatrzymuj ślizgające się klocki, tnij wystające krawędzie i buduj jak najwyższą wieżę. Zdobądź combo idealnych trafień!',
+      en: 'Stop sliding blocks, slice off overhanging edges and build the tallest tower. Chain perfect drops for combos!'
+    },
+    link: './sky-stacker/index.html',
+    color: 'cyan',
+    icon: 'blocks',
+    date: '2026-12-29'
+  },
   {
     name: { pl: 'Bitwa na śnieżki', en: 'Snowball Fight' },
     description: {
@@ -22,6 +36,7 @@ window.PROJECTS = [
     },
     link: './snowball-fight/index.html',
     color: 'sky',
+    icon: 'snowman',
     date: '2026-12-18',
     festive: true
   },
@@ -33,6 +48,7 @@ window.PROJECTS = [
     },
     link: './paper-plane/index.html',
     color: 'teal',
+    icon: 'plane',
     date: '2026-12-06'
   },
   {
@@ -43,6 +59,7 @@ window.PROJECTS = [
     },
     link: './mini-drift/index.html',
     color: 'emerald',
+    icon: 'flag',
     date: '2026-11-28'
   }
 ];

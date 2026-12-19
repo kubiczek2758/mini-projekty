@@ -1,22 +1,43 @@
 const LANG_KEY = 'mini-projekty-lang';
 const THEME_KEY = 'mini-projekty-theme';
 
-// Add new entries at the top of this list / Dopisuj nowe wpisy na górze tej listy.
+// Add new entries at the top. Keep them short and casual / Krótkie i konkretne wpisy.
 const CHANGELOG = [
+  {
+    version: '1.1.0',
+    date: '2026-12-29',
+    tag: { pl: 'Aktualizacja', en: 'Update' },
+    items: {
+      pl: [
+        'Nowa gra: Sky Stacker',
+        'Nowy wygląd strony (MiniQuest) i gradientowe tło',
+        'Klikalne karty gier z ikonami',
+        'Zakładka Changelog',
+        'Poprawki na telefonie'
+      ],
+      en: [
+        'New game: Sky Stacker',
+        'Fresh look (MiniQuest) and gradient background',
+        'Clickable game cards with icons',
+        'Added this Changelog tab',
+        'Mobile fixes'
+      ]
+    }
+  },
   {
     version: '1.0.0',
     date: '2026-12-18',
-    tag: { pl: 'Pierwsza publikacja', en: 'Initial release' },
+    tag: { pl: 'Premiera', en: 'Launch' },
     items: {
       pl: [
-        'Opublikowano stronę na GitHub Pages z niebiesko-zielonym, responsywnym wyglądem.',
-        'Dodano karty projektów z wyszukiwarką, wyborem języka PL/EN oraz motywem jasnym, ciemnym i systemowym.',
-        'Premiera 3 mini-gier: Bitwa na śnieżki, Papierowy samolocik oraz Mini Drift (10 torów z przeszkodami i duchem najlepszego okrążenia).'
+        'Start strony na GitHub Pages',
+        'Pierwsze 3 gry: Bitwa na śnieżki, Papierowy samolocik, Mini Drift',
+        'Język PL/EN i tryb ciemny'
       ],
       en: [
-        'Published the site on GitHub Pages with a responsive blue-green design.',
-        'Added project cards with search, PL/EN language switcher and light, dark and system themes.',
-        'Launched 3 mini-games: Snowball Fight, Paper Plane and Mini Drift (10 tracks with obstacles and best-lap ghost).'
+        'Site launch on GitHub Pages',
+        'First 3 games: Snowball Fight, Paper Plane, Mini Drift',
+        'PL/EN language switch and dark mode'
       ]
     }
   }
@@ -24,14 +45,18 @@ const CHANGELOG = [
 
 const translations = {
   pl: {
-    pageTitle: 'Moje Mini Projekty',
-    title: 'Moje Mini Projekty',
-    subtitle: 'Kolekcja moich małych projektów i eksperymentów.',
+    pageTitle: 'MiniQuest — Małe gry i eksperymenty',
+    title: 'MiniQuest',
+    kicker: 'Arkada mini-gier',
+    heroTitle: 'Wybierz grę i zagraj.',
+    subtitle: 'Małe gry i eksperymenty — bez instalowania, otwierasz i grasz.',
     settings: 'Ustawienia',
     changelog: 'Dziennik zmian',
     close: 'Zamknij',
-    searchPlaceholder: 'Szukaj projektu...',
-    searchAria: 'Szukaj projektu',
+    searchPlaceholder: 'Szukaj gier...',
+    searchAria: 'Szukaj gier',
+    clearSearch: 'Wyczyść wyszukiwanie',
+    openHint: 'Kliknij, aby otworzyć',
     language: 'Język',
     theme: 'Motyw',
     themeLight: 'Jasny',
@@ -49,14 +74,18 @@ const translations = {
     found: (visible, total) => `Znaleziono: ${visible} z ${total}`
   },
   en: {
-    pageTitle: 'My Mini Projects',
-    title: 'My Mini Projects',
-    subtitle: 'A collection of my small projects and experiments.',
+    pageTitle: 'MiniQuest — Mini-Games & Experiments',
+    title: 'MiniQuest',
+    kicker: 'Mini-game arcade',
+    heroTitle: 'Pick a game and play.',
+    subtitle: 'A cozy corner for mini-games & experiments — no installs, just open and play.',
     settings: 'Settings',
     changelog: 'Changelog',
     close: 'Close',
-    searchPlaceholder: 'Search projects...',
-    searchAria: 'Search projects',
+    searchPlaceholder: 'Search games...',
+    searchAria: 'Search games',
+    clearSearch: 'Clear search',
+    openHint: 'Click to open',
     language: 'Language',
     theme: 'Theme',
     themeLight: 'Light',
@@ -81,6 +110,7 @@ const emptyTitle = document.getElementById('emptyTitle');
 const emptyDesc = document.getElementById('emptyDesc');
 const projectCount = document.getElementById('projectCount');
 const searchInput = document.getElementById('searchInput');
+const clearSearchBtn = document.getElementById('clearSearchBtn');
 
 const settingsBtn = document.getElementById('settingsBtn');
 const settingsModal = document.getElementById('settingsModal');
@@ -243,10 +273,21 @@ function createFestiveDecoration() {
   return deco;
 }
 
-function createCard(project) {
+const PROJECT_ICONS = {
+  blocks: '<rect x="3" y="13" width="18" height="7" rx="1.5"/><rect x="6" y="6" width="12" height="6" rx="1.5"/><path d="M3 13h18M12 6v7"/>',
+  snowman: '<path d="M8 4h8M9 2h6v2H9z"/><circle cx="12" cy="8.5" r="3.2"/><circle cx="12" cy="16.5" r="5"/><path d="M11 8h.01M13 8h.01M11 10.2c.6.4 1.4.4 2 0"/>',
+  plane: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+  flag: '<path d="M4 22V3"/><path d="M4 3h13l-2.5 4.5L17 12H4"/>',
+  gamepad: '<path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l1 4.6A2.8 2.8 0 0 0 5.8 17c.8 0 1.5-.3 2-.9l1.6-1.6h5.2l1.6 1.6c.5.6 1.2.9 2 .9a2.8 2.8 0 0 0 2.7-2.8l1-4.6A4.7 4.7 0 0 0 17.3 5z"/>'
+};
+
+function createCard(project, index = 0) {
   const card = document.createElement('article');
   card.className = 'card';
   card.dataset.color = project.color || 'teal';
+  card.style.animationDelay = `${Math.min(index * 45, 220)}ms`;
+  card.tabIndex = 0;
+  card.setAttribute('role', 'link');
 
   const top = document.createElement('div');
   top.className = 'card-top';
@@ -256,8 +297,21 @@ function createCard(project) {
 
   const icon = document.createElement('div');
   icon.className = 'card-icon';
-  icon.textContent = getInitials(name) || '?';
-  top.append(icon);
+  if (project.icon && PROJECT_ICONS[project.icon]) {
+    icon.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${PROJECT_ICONS[project.icon]}</svg>`;
+  } else {
+    icon.textContent = getInitials(name) || '?';
+  }
+
+  const date = document.createElement('time');
+  date.className = 'card-date';
+  date.dateTime = project.date || '';
+  date.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>`;
+  const dateText = document.createElement('span');
+  dateText.textContent = formatDate(project.date);
+  date.appendChild(dateText);
+
+  top.append(icon, date);
 
   const body = document.createElement('div');
   body.className = 'card-body';
@@ -273,7 +327,7 @@ function createCard(project) {
   const link = document.createElement('a');
   link.className = 'card-link';
   link.href = project.link || '#';
-  link.innerHTML = `${t('openProject')} <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>`;
+  link.innerHTML = `${t('openProject')} <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>`;
   if (/^https?:\/\//i.test(project.link || '')) {
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
@@ -284,12 +338,24 @@ function createCard(project) {
     });
   }
 
-  const date = document.createElement('span');
-  date.className = 'card-date';
-  date.textContent = formatDate(project.date);
+  const hint = document.createElement('span');
+  hint.className = 'card-action-hint';
+  hint.textContent = t('openHint');
 
-  footer.append(link, date);
+  footer.append(link, hint);
   card.append(top, body, footer);
+
+  card.addEventListener('click', (event) => {
+    if (event.target.closest('a')) return;
+    link.click();
+  });
+  card.addEventListener('keydown', (event) => {
+    if ((event.key === 'Enter' || event.key === ' ') && event.target === card) {
+      event.preventDefault();
+      link.click();
+    }
+  });
+
   if (project.festive) {
     card.classList.add('card-festive');
     card.appendChild(createFestiveDecoration());
@@ -304,7 +370,8 @@ function renderProjects() {
     pickText(p.description).toLowerCase().includes(query)
   );
 
-  grid.replaceChildren(...filtered.map(createCard));
+  grid.replaceChildren(...filtered.map((p, i) => createCard(p, i)));
+  clearSearchBtn.hidden = query.length === 0;
 
   const total = projects.length;
   projectCount.textContent = total === 0
@@ -392,6 +459,11 @@ changelogModal.addEventListener('click', (event) => {
 settingsBtn.addEventListener('click', openSettings);
 closeSettingsBtn.addEventListener('click', closeSettings);
 searchInput.addEventListener('input', renderProjects);
+clearSearchBtn.addEventListener('click', () => {
+  searchInput.value = '';
+  renderProjects();
+  searchInput.focus();
+});
 
 langButtons.forEach(btn => {
   btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
@@ -414,6 +486,13 @@ settingsModal.addEventListener('click', (event) => {
     event.clientY > rect.bottom;
   if (isOutside) closeSettings();
 });
+
+const topbar = document.querySelector('.topbar');
+if (topbar) {
+  const updateTopbar = () => topbar.classList.toggle('scrolled', window.scrollY > 12);
+  window.addEventListener('scroll', updateTopbar, { passive: true });
+  updateTopbar();
+}
 
 applyTheme();
 applyTranslations();
